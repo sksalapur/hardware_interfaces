@@ -283,7 +283,10 @@ void convertToSensorEvent(const Event& src, sensors_event_t* dst) {
             break;
 
         default: {
-            CHECK_GE((int32_t)src.sensorType, (int32_t)SensorType::DEVICE_PRIVATE_BASE);
+            // Vendors may report sensor types below DEVICE_PRIVATE_BASE;
+            // Xiaomi camellia emits type 75. Upstream asserts otherwise and
+            // CHECK_GE becomes LOG(FATAL), which kills the whole process. The
+            // raw copy below handles an arbitrary type, so let it through.
 
             memcpy(dst->data, src.payload.get<Event::EventPayload::data>().values.data(),
                    16 * sizeof(float));
@@ -490,7 +493,10 @@ void convertFromSensorEvent(const sensors_event_t& src, Event* dst) {
         }
 
         default: {
-            CHECK_GE((int32_t)dst->sensorType, (int32_t)SensorType::DEVICE_PRIVATE_BASE);
+            // Vendors may report sensor types below DEVICE_PRIVATE_BASE;
+            // Xiaomi camellia emits type 75. Upstream asserts otherwise and
+            // CHECK_GE becomes LOG(FATAL), which kills the whole process. The
+            // raw copy below handles an arbitrary type, so let it through.
 
             Event::EventPayload::Data data;
             memcpy(data.values.data(), src.data, 16 * sizeof(float));
