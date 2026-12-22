@@ -10,4 +10,3 @@ Forked from [VoltageOS/hardware_interfaces](https://github.com/VoltageOS/hardwar
 
 - **[AOSP](https://android.googlesource.com/platform/hardware/interfaces)** & **[VoltageOS](https://github.com/VoltageOS)** — Base AIDL/MultiHAL sensor interfaces.
 - **[cristidclxvi](https://github.com/cristidclxvi)** — `sensors_multihal_vendor_type.patch` diagnosis & fix.
-- **[sksalapur](https://github.com/sksalapur)** — VoltageOS 17 (`voltage-17`) integration.
